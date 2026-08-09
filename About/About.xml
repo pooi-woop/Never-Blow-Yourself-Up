@@ -11,7 +11,7 @@
 	<name>Never Blow Yourself Up (Test)</name>
 
 	<!-- ⚠️ 请填写你自己的名字（Steam / GitHub ID 或昵称） -->
-	<author>在此填写你的名字</author>
+	<author>Pooi-woop</author>
 
 	<!-- 支持的游戏版本：本 Mod 面向 RimWorld 1.6 开发 -->
 	<supportedVersions>
@@ -23,6 +23,8 @@
 		<li>
 			<packageId>brrainz.harmony</packageId>
 			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+			<downloadUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</downloadUrl>
 		</li>
 	</modDependencies>
 
