@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<!-- ============================================================
+		packageId：Mod 的内部唯一 ID，全小写、无空格。
+		⚠️ 测试版暂用 test. 前缀；正规化时请改成「你的名字.你的mod名」，
+		   并同步修改 C# 代码里的 Harmony ID（HarmonyInit.cs）。
+		============================================================ -->
+	<packageId>test.neverblowyourselfup</packageId>
+
+	<!-- Mod 列表里显示的名字（测试版带 Test 后缀，正规化时去掉） -->
+	<name>Never Blow Yourself Up (Test)</name>
+
+	<!-- ⚠️ 请填写你自己的名字（Steam / GitHub ID 或昵称） -->
+	<author>在此填写你的名字</author>
+
+	<!-- 支持的游戏版本：本 Mod 面向 RimWorld 1.6 开发 -->
+	<supportedVersions>
+		<li>1.6</li>
+	</supportedVersions>
+
+	<!-- C# Mod 必须依赖 Harmony（游戏本体不自带加载它，需要在 Mod 列表中启用并排在前面） -->
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+		</li>
+	</modDependencies>
+
+	<description>
+防止小人在自动战斗时把手雷/燃烧瓶扔到前排队友脚下。
+
+原版的自动开火（包括征召状态下的 Fire at Will 自动攻击）在选择手雷目标时完全不会考虑爆炸范围内的友军，导致近战时一发手雷连敌人带队友一起炸飞。本 Mod 会在 AI 出手前检查爆炸核心区：如果有自己人，就放弃投掷改为近战（或停火）。
+
+- 玩家手动指定的投掷不受限制（你点了目标就一定会扔）
+- EMP 手雷默认豁免（不炸血肉之躯）
+- 对所有派系生效（袭击者也不会再误伤自己人），可在设置中调整
+- 支持任何"弹头带爆炸半径"的武器，理论上兼容 Mod 武器
+
+English: Stops pawns from auto-throwing grenades/molotovs when the blast core would hit their own teammates. Manual orders always work. EMP is exempt. See README for details.
+	</description>
+</ModMetaData>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文翻译：Mod 设置界面与停火提示消息。
+     每个 key 都对应 C# 代码里 "key".Translate() 的调用。 -->
+<LanguageData>
+
+	<!-- ============ Mod 设置界面 ============ -->
+
+	<NBYU_Setting_Enabled>启用本 Mod</NBYU_Setting_Enabled>
+	<NBYU_Setting_Enabled_Tip>总开关。关闭后完全恢复原版行为（不卸载 Mod 也不会生效）。</NBYU_Setting_Enabled_Tip>
+
+	<NBYU_Setting_ExemptEMP>豁免 EMP 武器</NBYU_Setting_ExemptEMP>
+	<NBYU_Setting_ExemptEMP_Tip>EMP 手雷只伤害机械体和护盾，不会把队友炸飞。开启后，AI 可以照常对人群使用 EMP 手雷（伤害类型为 EMP 的弹头均豁免）。</NBYU_Setting_ExemptEMP_Tip>
+
+	<NBYU_Setting_ApplyToAllFactions>对所有派系生效</NBYU_Setting_ApplyToAllFactions>
+	<NBYU_Setting_ApplyToAllFactions_Tip>开启（推荐）：袭击者、商队守卫等 NPC 也不会再误伤自己的队友，规则对所有小人一视同仁。&#10;关闭：只有你的殖民者（玩家派系）受约束，袭击者仍会像原版一样误伤自己人。</NBYU_Setting_ApplyToAllFactions_Tip>
+
+	<NBYU_Setting_ProtectNonHostile>也保护友好/中立单位</NBYU_Setting_ProtectNonHostile>
+	<NBYU_Setting_ProtectNonHostile_Tip>默认只保护「同一派系」的单位（包括自己、殖民者、驯服动物、己方阵营机械体）。&#10;开启后，与投掷者派系非敌对的中立/友好单位（如路过的商人、访客）也会被纳入保护。</NBYU_Setting_ProtectNonHostile_Tip>
+
+	<NBYU_Setting_CoreRadiusFactor>爆炸核心区比例：{0}%</NBYU_Setting_CoreRadiusFactor>
+	<NBYU_Setting_CoreRadiusFactor_Tip>「核心区」= 爆炸中心伤害最高的几格，按爆炸半径的百分比计算。&#10;例如破片手雷爆炸半径 1.9 格：80% ≈ 中心 1.5 格（覆盖中心格 + 周围 8 格）。&#10;调大 → 更保守（更少投掷）；调小 → 只保护正中心。</NBYU_Setting_CoreRadiusFactor_Tip>
+
+	<NBYU_Setting_AccountForScatter>计入手雷散射误差</NBYU_Setting_AccountForScatter>
+	<NBYU_Setting_AccountForScatter_Tip>手雷落点会在瞄准点周围随机偏移（原版破片手雷散射半径 1.9 格）。开启后，危险区会把这部分偏移也算进去——宁可少扔，也不错炸。强烈建议保持开启。</NBYU_Setting_AccountForScatter_Tip>
+
+	<NBYU_Setting_ShowHoldMessage>停火时显示提示消息</NBYU_Setting_ShowHoldMessage>
+	<NBYU_Setting_ShowHoldMessage_Tip>当你的小人因为「爆炸核心区有自己人」而放弃投掷时，在屏幕上方弹一条提示（每个小人约 4 秒最多一条，不会刷屏）。NPC 的停火不会提示。</NBYU_Setting_ShowHoldMessage_Tip>
+
+	<NBYU_Setting_DebugLog>输出调试日志</NBYU_Setting_DebugLog>
+	<NBYU_Setting_DebugLog_Tip>在开发者日志（Dev Mode 控制台 / Player.log）里打印每一次「阻止投掷」的详细信息，测试 Mod 时使用。</NBYU_Setting_DebugLog_Tip>
+
+	<!-- ============ 停火提示消息 ============ -->
+	<!-- {0} = 小人名字，{1} = 武器动作名称（如 throw frag grenade） -->
+	<NBYU_Msg_HeldFire>{0} 停止了「{1}」：爆炸核心区有自己人。</NBYU_Msg_HeldFire>
+
+</LanguageData>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English localization: mod settings UI and hold-fire message.
+     Each key matches a "key".Translate() call in the C# code. -->
+<LanguageData>
+
+	<!-- ============ Mod settings window ============ -->
+
+	<NBYU_Setting_Enabled>Enable this mod</NBYU_Setting_Enabled>
+	<NBYU_Setting_Enabled_Tip>Master switch. Turn off to fully restore vanilla behavior without uninstalling.</NBYU_Setting_Enabled_Tip>
+
+	<NBYU_Setting_ExemptEMP>Exempt EMP weapons</NBYU_Setting_ExemptEMP>
+	<NBYU_Setting_ExemptEMP_Tip>EMP grenades only harm mechanoids and shields, not flesh. When enabled, the AI may keep throwing EMP grenades into crowds (any projectile with the EMP damage type is exempt).</NBYU_Setting_ExemptEMP_Tip>
+
+	<NBYU_Setting_ApplyToAllFactions>Apply to all factions</NBYU_Setting_ApplyToAllFactions>
+	<NBYU_Setting_ApplyToAllFactions_Tip>ON (recommended): raiders, traders and other NPCs also stop blowing up their own teammates — one rule for everyone.&#10;OFF: only your colonists (player faction) are restrained; raiders keep team-killing like vanilla.</NBYU_Setting_ApplyToAllFactions_Tip>
+
+	<NBYU_Setting_ProtectNonHostile>Also protect friendly/neutral pawns</NBYU_Setting_ProtectNonHostile>
+	<NBYU_Setting_ProtectNonHostile_Tip>By default only same-faction pawns are protected (yourself, colonists, tamed animals, colony mechs).&#10;When enabled, pawns whose faction is not hostile to the thrower (e.g. passing traders, visitors) are protected too.</NBYU_Setting_ProtectNonHostile_Tip>
+
+	<NBYU_Setting_CoreRadiusFactor>Blast core ratio: {0}%</NBYU_Setting_CoreRadiusFactor>
+	<NBYU_Setting_CoreRadiusFactor_Tip>The "core" = the highest-damage cells around the blast center, computed as a percentage of the explosion radius.&#10;Example: a frag grenade has radius 1.9 cells; 80% ≈ the center 1.5 cells (covers the center cell + 8 neighbors).&#10;Higher = more conservative (fewer throws); lower = only the exact center is protected.</NBYU_Setting_CoreRadiusFactor_Tip>
+
+	<NBYU_Setting_AccountForScatter>Account for grenade scatter</NBYU_Setting_AccountForScatter>
+	<NBYU_Setting_AccountForScatter_Tip>Grenades land at a random offset around the aim point (vanilla frag scatter radius is 1.9 cells). When enabled, the danger zone includes this offset — better to hold a throw than to miss into friends. Strongly recommended.</NBYU_Setting_AccountForScatter_Tip>
+
+	<NBYU_Setting_ShowHoldMessage>Show a message when holding fire</NBYU_Setting_ShowHoldMessage>
+	<NBYU_Setting_ShowHoldMessage_Tip>When one of your pawns aborts a throw because the blast core contains a teammate, show a message at the top of the screen (throttled to about one per 4 seconds per pawn). NPC hold-fires are never shown.</NBYU_Setting_ShowHoldMessage_Tip>
+
+	<NBYU_Setting_DebugLog>Write debug log</NBYU_Setting_DebugLog>
+	<NBYU_Setting_DebugLog_Tip>Prints details of every blocked throw to the dev console / Player.log. Used when testing the mod.</NBYU_Setting_DebugLog_Tip>
+
+	<!-- ============ Hold-fire message ============ -->
+	<!-- {0} = pawn name, {1} = weapon verb label (e.g. throw frag grenade) -->
+	<NBYU_Msg_HeldFire>{0} held fire on "{1}": teammate inside the blast core.</NBYU_Msg_HeldFire>
+
+</LanguageData>

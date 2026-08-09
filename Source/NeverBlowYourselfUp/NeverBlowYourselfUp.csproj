@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- ============================================================
+		Never Blow Yourself Up —— 编译工程文件
+		目标框架：.NET Framework 4.7.2（RimWorld 1.6 的要求）
+		编译产物：NeverBlowYourselfUp.dll，直接输出到 Mod 的 Assemblies/ 目录
+		============================================================ -->
+	<PropertyGroup>
+		<TargetFramework>net472</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<AssemblyName>NeverBlowYourselfUp</AssemblyName>
+		<RootNamespace>NBYU.NeverBlowYourselfUp</RootNamespace>
+
+		<!-- 输出到 <Mod根目录>/Assemblies/，且不带 net472 子目录 -->
+		<OutputPath>..\..\Assemblies\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+		<!-- 不生成 .pdb 调试符号文件，保持 Assemblies 目录干净 -->
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!--
+			RimWorld 1.6 官方程序集的「公共化引用版本」（compile-only，不含方法体）。
+			作用：让本工程在【没有安装 RimWorld】的任何机器上都能编译。
+			注意：它只是编译时的"接口描述"，绝不会被打包进 Mod —— 不涉及版权问题。
+		-->
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>compile</IncludeAssets>
+		</PackageReference>
+
+		<!--
+			Harmony 补丁库（编译时引用）。ExcludeAssets=runtime 表示编译后
+			【不会】把 0Harmony.dll 复制到输出目录 —— 游戏运行时由 Harmony Mod 提供。
+		-->
+		<PackageReference Include="Lib.Harmony" Version="2.3.6">
+			<PrivateAssets>all</PrivateAssets>
+			<ExcludeAssets>runtime</ExcludeAssets>
+		</PackageReference>
+
+		<!--
+			让 net472 在没有安装 Visual Studio / .NET Framework 开发包的机器上也能编译
+			（提供 net472 的引用程序集）。
+		-->
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<!-- ============================================================
+		【备选方案】如果你的机器上装了 RimWorld，也可以直接引用游戏 DLL，
+		此时请把上面的 Krafs.Rimworld.Ref 删掉，改用下面这段
+		（路径改成你自己的游戏安装目录）：
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="0Harmony">
+			<HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\0Harmony.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+		============================================================ -->
+
+</Project>

@@ -1,0 +1,13 @@
+# Visual Studio / 编译缓存
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# 系统垃圾文件
+Thumbs.db
+Desktop.ini
